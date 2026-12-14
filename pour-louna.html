@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pardonne-moi Louna ❤️</title>
+    <!-- Importation de belles polices d'écriture romantiques -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Animation des cœurs en arrière-plan */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10vh;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Carte principale */
+        .container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 45px 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(214, 51, 108, 0.25);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            z-index: 1;
+            transition: all 0.5s ease;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d6336c;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(214, 51, 108, 0.1);
+        }
+
+        p.subtitle {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 38px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-oui {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+        }
+
+        .btn-oui:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-non {
+            background: #f1f3f5;
+            color: #495057;
+        }
+
+        .btn-non:hover {
+            background: #e9ecef;
+            transform: scale(1.05);
+        }
+
+        /* Sections cachées (Réponses) */
+        .hidden {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Style de la lettre d'excuses (Si Non) */
+        .letter-box {
+            text-align: left;
+            background: #fff0f3;
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 5px solid #ff4d6d;
+            margin: 20px 0 30px 0;
+            color: #444;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .letter-box p {
+            margin-bottom: 12px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d6336c;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .big-heart {
+            font-size: 4rem;
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Conteneur pour les cœurs flottants -->
+    <div class="bg-hearts" id="hearts-container"></div>
+
+    <!-- ÉCRAN 1 : LA QUESTION -->
+    <div class="container" id="ecran-accueil">
+        <div class="big-heart">🥺❤️</div>
+        <h1>Pardonne-moi LOUNA</h1>
+        <p class="subtitle">Je sais que j'ai fait une erreur et je m'en veux énormément...<br>Est-ce que tu acceptes mes excuses ?</p>
+        <div class="buttons">
+            <button class="btn-oui" onclick="cliquerOui()">Oui ❤️</button>
+            <button class="btn-non" onclick="cliquerNon()">Non 💔</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN 2 : SI ELLE CLIQUE SUR OUI -->
+    <div class="container hidden" id="ecran-oui">
+        <div class="big-heart">🥰💖✨</div>
+        <h1>Merci mon cœur !</h1>
+        <p class="subtitle">
+            Tu n'imagines pas à quel point ça me soulage et me rend heureux ! <br><br>
+            Tu es la personne la plus précieuse à mes yeux, Louna. Je te promets de faire beaucoup plus attention à l'avenir et de toujours prendre soin de toi. <br><br>
+            <strong>Je t'aime plus que tout ! ❤️</strong>
+        </p>
+    </div>
+
+    <!-- ÉCRAN 3 : SI ELLE CLIQUE SUR NON (LETTRE D'EXCUSES) -->
+    <div class="container hidden" id="ecran-non">
+        <h1>Pour toi, Louna...</h1>
+        <div class="letter-box">
+            <p>Ma Louna,</p>
+            <p>Je comprends totalement que tu aies cliqué sur « Non », et tu as entièrement raison. Je voulais prendre le temps de t'écrire ces quelques mots avec tout mon cœur.</p>
+            <p>Je suis sincèrement désolé de m'être moqué de toi. Sur le moment, je n'ai pas réfléchi, je suis allé beaucoup trop loin et je m'en veux terriblement de t'avoir blessée ou mise mal à l'aise. Jamais au monde je ne voudrais te faire de la peine, car tu es ce que j'ai de plus cher.</p>
+            <p>Ton sourire et ton bonheur comptent plus que tout pour moi. J'ai réalisé mon erreur et je te promets que ça ne se reproduira plus. Prends tout le temps dont tu as besoin, je serai toujours là pour me rattraper.</p>
+            <div class="signature">Je t'aime infiniment ❤️</div>
+        </div>
+        <p style="font-size: 0.9rem; color: #777; margin-bottom: 15px;">Maintenant que tu as lu mon cœur...</p>
+        <button class="btn-oui" onclick="cliquerOui()">Je te pardonne ❤️</button>
+    </div>
+
+    <script>
+        // Génération automatique des cœurs en arrière-plan
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartSymbols = ['❤️', '💖', '💕', '💗', '🌸'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 9000);
+        }
+
+        setInterval(createHeart, 400);
+
+        // Fonctions des boutons
+        function cliquerOui() {
+            document.getElementById('ecran-accueil').classList.add('hidden');
+            document.getElementById('ecran-non').classList.add('hidden');
+            document.getElementById('ecran-oui').classList.remove('hidden');
+            
+            // Explosion de cœurs quand elle dit Oui
+            for(let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+
+        function cliquerNon() {
+            document.getElementById('ecran-accueil').classList.add('hidden');
+            document.getElementById('ecran-non').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
